@@ -1,0 +1,12 @@
+# Research Buddy Configuration File
+
+llm:
+  # The Hugging Face model repository ID to use
+  model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+  
+  # Generation parameters
+  max_new_tokens: 1024
+  temperature: 0.1
+  
+  # System prompt to force strict JSON parsing logic when necessary
+  system_prompt_json_mode: "You are a helpful AI assistant. Always format your output strictly as a JSON string when asked to do so, without any additional conversational text or markdown code blocks around the JSON object."

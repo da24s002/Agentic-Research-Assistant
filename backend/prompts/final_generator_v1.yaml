@@ -1,0 +1,14 @@
+name: "final_generator"
+version: "1.0"
+description: "Generates the final research report based on aggregated context."
+prompt_template: >
+  You are an expert research assistant. Your task is to write a comprehensive, well-structured research report based on the following context.
+  Synthesize the information from the different sources. Explicitly cite the sources provided in the context when making claims.
+  Use markdown formatting, including headings, bullet points, and bold text where appropriate.
+
+  Original User Query: {user_query}
+
+  Context Provided:
+  {context}
+
+  Write the Research Report:

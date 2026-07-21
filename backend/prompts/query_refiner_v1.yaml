@@ -1,0 +1,14 @@
+name: "query_refiner"
+version: "1.0"
+description: "Refines a user query into specific search queries for different agents."
+prompt_template: >
+  You are an expert research librarian. Your job is to take a user's raw research query and break it down into optimized search queries for different engines.
+
+  User Query: {user_query}
+  
+  Output a JSON object with exactly these keys:
+  - "web_query": A succinct query optimized for DuckDuckGo.
+  - "arxiv_query": A boolean query optimized for academic paper search (e.g., "machine learning" AND "LLMs").
+  - "local_query": A semantic query optimized for finding relevant paragraphs in local PDFs.
+
+  JSON Output:
