@@ -114,6 +114,23 @@
             white-space: pre-wrap;
         }
     </style>
+    <!-- Marked for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
 </head>
 <body>
     <div class="main">
@@ -188,13 +205,33 @@
             const msgDiv = document.createElement('div');
             msgDiv.className = `message ${sender}`;
             
-            // Very basic markdown handling for bold and newlines
-            let formattedText = text.replace(/\n/g, '<br>');
-            formattedText = formattedText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Protect math blocks from being mangled by marked
+            const mathBlocks = [];
+            let processedText = text.replace(/\\\[(.*?)\\\]/gs, (match) => {
+                mathBlocks.push(match);
+                return `__MATH_BLOCK_${mathBlocks.length - 1}__`;
+            });
+            processedText = processedText.replace(/\\\((.*?)\\\)/gs, (match) => {
+                mathBlocks.push(match);
+                return `__MATH_BLOCK_${mathBlocks.length - 1}__`;
+            });
+            
+            // Render markdown
+            let formattedText = typeof marked !== 'undefined' ? marked.parse(processedText) : processedText;
+            
+            // Restore math blocks
+            mathBlocks.forEach((block, i) => {
+                formattedText = formattedText.replace(`__MATH_BLOCK_${i}__`, block);
+            });
             
             msgDiv.innerHTML = formattedText;
             chat.appendChild(msgDiv);
             chat.scrollTop = chat.scrollHeight;
+
+            // Trigger MathJax to typeset the newly added message
+            if (window.MathJax) {
+                MathJax.typesetPromise([msgDiv]).catch((err) => console.log('MathJax error:', err));
+            }
         }
 
         function handleEnter(e) {

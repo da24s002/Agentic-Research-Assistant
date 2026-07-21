@@ -2,7 +2,8 @@
 
 llm:
   # The Hugging Face model repository ID to use
-  model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+  # model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+  model_id: "Qwen/Qwen2.5-7B-Instruct"
   
   # Generation parameters
   max_new_tokens: 1024

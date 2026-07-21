@@ -11,6 +11,7 @@ researchBuddyEnv/
 # Project Specific Data
 chroma_db/
 local_papers/
+marker_output/
 
 # Python
 __pycache__/
